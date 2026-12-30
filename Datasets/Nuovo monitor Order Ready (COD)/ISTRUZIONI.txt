@@ -1,0 +1,41 @@
+﻿ORDER READY KFC - INSTALLAZIONE
+===============================
+
+STEP 1 - PC del monitor Order Ready (192.168.3.185)
+  1. Chiudere il Display Client.
+  2. Estrarre Pacchetto_Monitor_QSRAuto.zip.
+  3. Copiare la cartella QSRAuto in C:\
+     Deve risultare: C:\QSRAuto\KFC_OrderReady\orderready.html
+  4. Controllare che data e ora di Windows siano giuste (compaiono a video).
+  5. Solo monitor verticale: in Windows, Impostazioni schermo, Orientamento = Verticale.
+  Il pacchetto e' lo stesso per monitor orizzontale e verticale.
+
+STEP 2 - PC del Kitchen Server
+  1. Estrarre TUTTO Strumento_Dataset_OrderReady.zip in una cartella.
+  2. Doppio clic su Avvia_OrderReady.cmd
+     (se da' errore di accesso: tasto destro, Esegui come amministratore).
+  3. Dataset di partenza: Invio = quello attivo.
+  4. Orientamento del monitor: Invio = Orizzontale, 2 = Verticale.
+  5. Procedo?: Invio = si'.
+  Lo strumento fa il backup e crea il nuovo dataset:
+    orizzontale: <nome attuale>_OR_NEW
+    verticale:   <nome attuale>_OR_NEW_VERT
+  Il dataset attuale non viene modificato.
+
+STEP 3 - Kitchen Builder
+  1. Aprire il nuovo dataset (_OR_NEW oppure _OR_NEW_VERT).
+  2. Salvarlo e attivarlo.
+
+STEP 4 - PC del monitor Order Ready
+  1. Riavviare il Display Client.
+
+CONTROLLI
+  - Sfondo bianco, numeri a 4 cifre non tagliati.
+  - Orizzontale: 5 numeri per riga, bucket con pollo che gira a destra, sotto ora e data.
+  - Verticale: 4 numeri per riga, in basso bucket con pollo che gira, ora e data.
+  - Un ordine passa da "Stiamo preparando" a "Pronti per il ritiro".
+
+SE QUALCOSA NON VA
+  - In Kitchen Builder riattivare il dataset di prima, poi riavviare il Display Client.
+  - Backup zip sul Kitchen Server:
+    C:\ProgramData\QSR Automations\ConnectSmart\KitchenServer\Backup_OrderReady
